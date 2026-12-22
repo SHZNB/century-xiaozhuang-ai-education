@@ -55,7 +55,7 @@ try {
   await page.locator("#view-management.active").waitFor();
   await page.getByRole("heading", { name: "管理员后台" }).waitFor();
   await page.screenshot({ path: path.join(screenshotDir, "dashboard-desktop.png"), fullPage: true });
-  await page.getByText("100", { exact: true }).first().waitFor();
+  await page.locator("#managementStats article").filter({ hasText: "应用总数" }).getByText("100", { exact: true }).waitFor();
   await page.locator("#managementTestStatus").waitFor({ state: "visible" });
   await page.locator("#managementQuality").waitFor({ state: "visible" });
   await page.locator("#managementSort").waitFor({ state: "visible" });

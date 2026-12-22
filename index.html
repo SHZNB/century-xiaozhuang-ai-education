@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="百年晓庄智慧教育平台 - 南京晓庄学院智能体应用集成门户">
+  <meta name="description" content="百年晓庄智慧教育平台 - 南京晓庄学院智能应用集成门户">
   <meta name="theme-color" content="#971728">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
   <title>百年晓庄智慧教育平台</title>
-  <link rel="icon" href="assets/njxzc-seal.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="assets/gold-seal-clean.png">
+  <link rel="stylesheet" href="styles.css?v=3.2">
   <script src="assets/lucide.min.js" defer></script>
   <script src="config.js?v=20260620-open-preview" defer></script>
-  <script src="app.js?v=20260620-open-preview" defer></script>
+  <script src="app.js?v=3.2" defer></script>
 </head>
 <body>
   <div class="login-screen login-overlay" id="loginScreen" hidden>
     <section class="login-story" aria-label="平台介绍">
-      <img data-brand-hero src="assets/xiaozhuang-century.png" alt="晓庄教育百年传承与智慧教育愿景">
+      <img data-brand-hero src="assets/xiaozhuang-centenary-2027.png" alt="南京晓庄学院建校百年校庆主题视觉">
       <div class="login-story-overlay"></div>
       <div class="brand brand-on-image">
         <img class="school-mark sidebar-gold-mark" src="assets/gold-seal-clean.png" alt="南京晓庄学院">
@@ -27,14 +30,14 @@
       <div class="story-copy">
         <p class="eyebrow">1927—2027 · 行知精神</p>
         <h1>知行合一，智启未来</h1>
-        <p>汇聚教育智能体，让百年师范底蕴在智能时代焕发新的生命力。</p>
+        <p>汇聚校园智能应用，让百年师范底蕴在智能时代焕发新的生命力。</p>
       </div>
       <p class="story-quote">“生活即教育，社会即学校，教学做合一。”</p>
     </section>
 
     <main class="login-panel">
       <div class="mobile-brand">
-        <img class="school-mark" data-brand-logo src="assets/njxzc-seal.png" alt="">
+        <img class="school-mark" data-brand-logo src="assets/gold-seal-clean.png" alt="">
         <strong>百年晓庄智慧教育平台</strong>
       </div>
       <div class="login-box">
@@ -99,8 +102,8 @@
 
   <div class="app-shell" id="appShell">
     <aside class="sidebar" id="sidebar">
-      <div class="brand sidebar-brand">
-        <img class="school-mark" data-brand-logo src="assets/njxzc-seal.png" alt="">
+      <div class="brand sidebar-brand university">
+        <img class="school-mark" data-brand-logo src="assets/gold-seal-cutout.png" alt="">
         <span>
           <strong>南京晓庄学院</strong>
           <small>百年晓庄智慧教育平台</small>
@@ -110,7 +113,7 @@
       <nav class="main-nav" aria-label="主导航">
         <button class="nav-item active" data-view="home"><i data-lucide="layout-dashboard"></i><span>工作台</span></button>
         <button class="nav-item nav-ai" data-view="ai"><i data-lucide="sparkles"></i><span>AI 教育助手</span><b>AI</b></button>
-        <button class="nav-item" data-view="agents"><i data-lucide="blocks"></i><span>智能体矩阵广场</span></button>
+        <button class="nav-item" data-view="agents"><i data-lucide="blocks"></i><span>智能应用广场</span></button>
         <button class="nav-item" data-view="favorites"><i data-lucide="star"></i><span>我的收藏</span></button>
         <button class="nav-item" data-view="artifacts"><i data-lucide="folder-down"></i><span>成果库</span></button>
         <button class="nav-item" data-view="history"><i data-lucide="history"></i><span>使用记录</span></button>
@@ -142,11 +145,12 @@
           <button class="icon-button mobile-menu" id="mobileMenu" title="打开导航" aria-label="打开导航"><i data-lucide="menu"></i></button>
           <div class="global-search">
             <i data-lucide="search" aria-hidden="true"></i>
-            <input id="globalSearch" type="search" placeholder="搜索智能体、功能或服务" aria-label="搜索智能体">
+            <input id="globalSearch" type="search" placeholder="搜索智能应用" aria-label="搜索智能应用">
             <kbd>Ctrl K</kbd>
           </div>
         </div>
         <div class="top-actions">
+          <button class="icon-button" id="ambientToggle" type="button" title="背景动效" aria-label="背景动效" hidden><i data-lucide="activity"></i></button>
           <button class="icon-button" data-toast="暂无新通知" title="通知" aria-label="通知"><i data-lucide="bell"></i><span class="dot"></span></button>
           <button class="user-menu" id="userMenu" aria-expanded="false">
             <span class="avatar">陶</span>
@@ -163,115 +167,69 @@
       <div class="page-content">
         <section class="view active" id="view-home">
           <div class="welcome-row">
-            <div>
-              <p class="date-line" id="dateLine"></p>
-              <h1>陶老师，上午好</h1>
-              <p>从一个智能体开始，开启今天的教学探索。</p>
-            </div>
-            <div class="weather-chip"><i data-lucide="sun"></i><span>南京 · 26℃</span></div>
+            <h1>陶老师，您好</h1>
+            <p class="date-line" id="dateLine"></p>
           </div>
-
-          <section class="hero-banner" data-hero-carousel>
-            <div class="hero-slides" aria-hidden="true">
-              <img class="hero-slide active" src="assets/hero-carousel/century-xiaozhuang.jpg" alt="">
-              <img class="hero-slide" src="assets/hero-carousel/library-blossom.jpg" alt="">
-              <img class="hero-slide" src="assets/hero-carousel/campus-lake.jpg" alt="">
-              <img class="hero-slide" src="assets/hero-carousel/xingzhi-statue.jpg" alt="">
-              <img class="hero-slide" src="assets/hero-carousel/century-launch.jpg" alt="">
+          <section class="album" aria-label="百年晓庄校庆画册" aria-roledescription="轮播图">
+            <div class="prints">
+              <picture>
+                <source media="(max-width: 640px)" srcset="assets/album3/mobile/01-centenary.webp">
+                <img src="assets/album3/desktop/01-centenary.webp" fetchpriority="high" alt="百年晓庄人工智能+教育智慧平台。陶行知先生与晓庄校门、钟楼。金色书页上的 AI 字样与校园相连。建校百年，1927—2027。">
+              </picture>
+              <picture aria-hidden="true">
+                <source media="(max-width: 640px)" srcset="assets/album3/mobile/02-xiaozhuang.webp">
+                <img src="assets/album3/desktop/02-xiaozhuang.webp" fetchpriority="low" alt="生活即教育。晓庄校史智库。陶行知与两名学生同行，树荫下的乡村学校上方展开 AI 数字书卷。百年晓庄，1927—2027。">
+              </picture>
+              <picture aria-hidden="true">
+                <source media="(max-width: 640px)" srcset="assets/album3/mobile/03-teaching.webp">
+                <img src="assets/album3/desktop/03-teaching.webp" fetchpriority="low" alt="教学做合一。AI 教育助手。陶行知与女孩观察玉兰，数字飞燕的光线环绕花朵。百年晓庄，1927—2027。">
+              </picture>
+              <picture aria-hidden="true">
+                <source media="(max-width: 640px)" srcset="assets/album3/mobile/04-research.webp">
+                <img src="assets/album3/desktop/04-research.webp" fetchpriority="low" alt="行是知之始。行知科研助手。陶行知灯下执笔，书页上浮现神经网络和 AI 芯片。百年晓庄，1927—2027。">
+              </picture>
+              <picture aria-hidden="true">
+                <source media="(max-width: 640px)" srcset="assets/album3/mobile/05-growth.webp">
+                <img src="assets/album3/desktop/05-growth.webp" fetchpriority="low" alt="爱满天下。AI 学生成长导师。毕业生与陶行知的肖像隔湖相望，金色的神经网络在南京天际线上方勾勒出数字 100。百年晓庄，1927—2027。">
+              </picture>
             </div>
-            <div class="hero-shade"></div>
-            <img class="hero-seal-gold" src="assets/gold-seal-clean.png" alt="" aria-hidden="true">
-            <img class="hero-campus-gold" src="assets/gold-campus-cutout.png" alt="" aria-hidden="true">
-            <img class="hero-gate-gold" src="assets/gold-gate-cutout.png" alt="" aria-hidden="true">
-            <img class="hero-statue-gold" src="assets/gold-statue-cutout.png" alt="" aria-hidden="true">
-            <img class="gan-watermark" src="assets/gold-gan-cutout.png" alt="" aria-hidden="true">
-            <div class="hero-copy">
-              <div class="hero-slide-kicker"><span id="heroKicker">百年晓庄 · 智慧教育</span><b id="heroCount">01 / 05</b></div>
-              <div class="official-lockup">
-                <img src="assets/gold-seal-clean.png" alt="南京晓庄学院">
-                <span><strong>南京晓庄学院</strong><small>1927-2027</small></span>
-              </div>
-              <img class="century-title-art" src="assets/gold-century-title-clean.png?v=20260702-titlefix" alt="百年晓庄">
-              <h2 id="heroTitle">百年晓庄智慧教育平台</h2>
-              <p id="heroLead">以行知精神为底色，连接 100 个教育智能体、AI 教育聊天、校友认证与教学工作流，让备课、教案、课件、资源与课堂创新进入同一个智慧入口。</p>
-              <button class="light-button" data-view="agents">探索全部智能体 <i data-lucide="arrow-up-right"></i></button>
-            </div>
-            <div class="hero-year" aria-hidden="true"><strong>1927</strong><span>2027</span></div>
-            <div class="hero-carousel-nav" aria-label="封面轮播导航">
-              <button class="active" type="button" data-hero-index="0" data-kicker="百年晓庄 · 智慧教育" data-title="百年晓庄智慧教育平台" data-lead="以行知精神为底色，连接 100 个教育智能体、AI 教育聊天、校友认证与教学工作流，让备课、教案、课件、资源与课堂创新进入同一个智慧入口。"><span></span><strong>百年晓庄</strong><small>校庆专题与平台总入口</small></button>
-              <button type="button" data-hero-index="1" data-kicker="校园春色 · 数智课堂" data-title="从一处校园风景进入智慧教育" data-lead="以真实校园影像建立信任感，让教师、校友和预审人员一进入平台，就看见晓庄气质与可用的 AI 教育工作台。"><span></span><strong>图书馆春景</strong><small>真实校园与学习场景</small></button>
-              <button type="button" data-hero-index="2" data-kicker="水映晓庄 · 教学做合一" data-title="把教学任务放进同一个工作流" data-lead="教案、课件、题目、资源、长文档阅读和 HTML 动画统一进入平台，由模型路由自动选择最适合的智能体能力。"><span></span><strong>湖畔校园</strong><small>教学工作流一体化</small></button>
-              <button type="button" data-hero-index="3" data-kicker="行知精神 · 面向未来" data-title="以教育家精神建设 AI 教育入口" data-lead="平台围绕陶行知教育思想组织智能体能力，让 AI 服务真实课堂、教师成长、学生发展和校史传播。"><span></span><strong>行知精神</strong><small>校史底蕴与教育使命</small></button>
-              <button type="button" data-hero-index="4" data-kicker="百年新程 · 共赴荣光" data-title="连接校友、教师与智慧教育生态" data-lead="校友认证、百万 Token 权益、模型消费记录和应用治理共同构成可预审、可部署、可持续运营的 Demo 平台。"><span></span><strong>百年启动</strong><small>校友权益与平台治理</small></button>
-            </div>
-          </section>
-
-          <div class="ops-strip" aria-label="平台运行概览">
-            <div><strong>100</strong><span>教育智能体目录</span></div>
-            <div><strong>8</strong><span>主流模型自动路由</span></div>
-            <div><strong>1,000,000</strong><span>校友国产模型 Token</span></div>
-            <div><strong>30 天</strong><span>认证权益有效期</span></div>
-          </div>
-
-          <section class="home-ai-console" aria-label="AI 教育聊天机器人">
-            <aside class="home-ai-rail">
-              <div class="home-ai-brand">
-                <span><i data-lucide="bot"></i></span>
-                <div><strong>晓庄 AI</strong><small>聊天机器人</small></div>
-              </div>
-              <button class="home-ai-nav active"><i data-lucide="message-circle"></i>新聊天</button>
-              <button class="home-ai-nav"><i data-lucide="search"></i>搜索聊天</button>
-              <button class="home-ai-nav"><i data-lucide="folder-open"></i>文件库</button>
-              <button class="home-ai-nav"><i data-lucide="presentation"></i>项目成果</button>
-              <div class="home-ai-history">
-                <strong>最近</strong>
-                <button>五年级语文教案生成</button>
-                <button>陶行知校史 PPT 大纲</button>
-                <button>抛物线 HTML 动画</button>
-              </div>
-            </aside>
-            <div class="home-ai-stage">
-              <header class="home-ai-top">
-                <p class="eyebrow">AI + EDUCATION</p>
-                <h2>准备好了，随时开始</h2>
-                <p>输入一个教学任务，平台自动判断场景并路由到最合适的模型。</p>
-              </header>
-              <div class="home-ai-output-types" aria-label="输出类型">
-                <button><i data-lucide="file-text"></i>Word 教案</button>
-                <button><i data-lucide="presentation"></i>PPT 课件</button>
-                <button><i data-lucide="code-xml"></i>HTML 动画</button>
-                <button><i data-lucide="list-checks"></i>题目资源</button>
-              </div>
-              <div class="home-ai-modelbar">
-                <span><i data-lucide="route"></i>模型路由</span>
-                <select aria-label="选择模型">
-                  <option>自动路由 · 推荐</option>
-                  <option>Kimi · 长文本/PDF</option>
-                  <option>DeepSeek · 教案/课程设计</option>
-                  <option>ChatGPT · PPT/讲稿/HTML 演示</option>
-                  <option>Coze Workflow · 网页动画</option>
-                  <option>Gemini · 图片理解</option>
-                  <option>通义千问 / 豆包 · 中文通用</option>
-                  <option>文心一言 / 智谱 GLM · 政策知识</option>
-                </select>
-              </div>
-              <div class="home-ai-composer">
-                <button class="icon-button" type="button" title="添加附件" aria-label="添加附件"><i data-lucide="plus"></i></button>
-                <input aria-label="输入问题" placeholder="有问题，尽管问。可上传文本、图片、PDF、PPT，并生成教案、课件或网页动画。">
-                <div class="home-ai-attach-types" aria-label="附件类型">
-                  <span>TXT</span><span>图片</span><span>PDF</span><span>PPT</span>
-                </div>
-                <button class="home-ai-send" type="button" title="发送" aria-label="发送"><i data-lucide="audio-lines"></i></button>
+            <div class="album-bar">
+              <h2>百年晓庄智慧教育平台</h2>
+              <div class="album-controls">
+                <button aria-label="上一张" title="上一张"><i data-lucide="chevron-left"></i></button>
+                <button class="page-dot" aria-label="百年晓庄" title="百年晓庄"></button>
+                <button class="page-dot" aria-label="生活即教育" title="生活即教育"></button>
+                <button class="page-dot" aria-label="教学做合一" title="教学做合一"></button>
+                <button class="page-dot" aria-label="行是知之始" title="行是知之始"></button>
+                <button class="page-dot" aria-label="爱满天下" title="爱满天下"></button>
+                <button aria-label="下一张" title="下一张"><i data-lucide="chevron-right"></i></button>
+                <button class="auto"></button>
               </div>
             </div>
           </section>
-
-          <section class="project-command" aria-label="AI 教育项目中枢">
+          <div class="section-heading workflow-heading">
+            <div><p class="eyebrow">TEACHING WORKFLOWS</p><h2>教学工具</h2></div>
+            <button class="text-button" data-view="ai">AI 教育助手 <i data-lucide="arrow-right"></i></button>
+          </div>
+          <div class="workflow-grid" id="workflowGrid">
+            <button class="workflow-card" data-workflow="lesson"><span><i data-lucide="notebook-pen"></i></span><strong>写教案</strong><small>目标、活动、评价一体生成</small><b>DeepSeek</b></button>
+            <button class="workflow-card" data-workflow="ppt"><span><i data-lucide="presentation"></i></span><strong>做课件</strong><small>大纲、讲稿、HTML 演示</small><b>ChatGPT</b></button>
+            <button class="workflow-card" data-workflow="quiz"><span><i data-lucide="list-checks"></i></span><strong>出题组卷</strong><small>按学段、知识点和难度生成</small><b>通义千问</b></button>
+            <button class="workflow-card" data-workflow="document"><span><i data-lucide="file-search"></i></span><strong>读长文档</strong><small>上传 PDF，提炼重点与问答</small><b>Kimi</b></button>
+            <button class="workflow-card" data-workflow="animation"><span><i data-lucide="code-xml"></i></span><strong>网页动画</strong><small>生成互动 HTML 并在线预览</small><b>Coze</b></button>
+            <button class="workflow-card" data-workflow="image"><span><i data-lucide="scan-eye"></i></span><strong>看图分析</strong><small>理解图片、图表和教学素材</small><b>Gemini</b></button>
+          </div>
+          <form id="askTeacher">
+            <i data-lucide="sparkles"></i>
+            <input aria-label="向 AI 教育助手提问" placeholder="向 AI 教育助手提问…" required maxlength="4000">
+            <button title="发送" aria-label="发送"><i data-lucide="arrow-up"></i></button>
+          </form>
+          <section class="project-command" aria-label="教学项目">
             <div class="project-command-header">
               <div>
                 <span class="section-tag">项目工作台</span>
                 <h2>AI 教育项目中枢</h2>
-                <p>把备课、资源、课件、评价和校友权益组织成可追踪的项目流程，适合预审演示和后续真实部署。</p>
+                <p>查看课程进度、教学资源与项目成果。</p>
               </div>
               <button class="secondary-button project-create" type="button" data-toast="Demo 已记录新建项目入口，正式版将进入项目创建向导">
                 <i data-lucide="plus"></i><span>新建项目</span>
@@ -318,21 +276,8 @@
             </div>
           </section>
 
-          <div class="section-heading workflow-heading">
-            <div><p class="eyebrow">TEACHING WORKFLOWS</p><h2>今天想完成什么？</h2></div>
-            <button class="text-button" data-view="ai">进入 AI 教育助手 <i data-lucide="arrow-right"></i></button>
-          </div>
-          <div class="workflow-grid" id="workflowGrid">
-            <button class="workflow-card" data-workflow="lesson"><span><i data-lucide="notebook-pen"></i></span><strong>写教案</strong><small>目标、活动、评价一体生成</small><b>DeepSeek</b></button>
-            <button class="workflow-card" data-workflow="ppt"><span><i data-lucide="presentation"></i></span><strong>做课件</strong><small>大纲、讲稿、HTML 演示</small><b>ChatGPT</b></button>
-            <button class="workflow-card" data-workflow="quiz"><span><i data-lucide="list-checks"></i></span><strong>出题组卷</strong><small>按学段、知识点和难度生成</small><b>通义千问</b></button>
-            <button class="workflow-card" data-workflow="document"><span><i data-lucide="file-search"></i></span><strong>读长文档</strong><small>上传 PDF，提炼重点与问答</small><b>Kimi</b></button>
-            <button class="workflow-card" data-workflow="animation"><span><i data-lucide="code-xml"></i></span><strong>网页动画</strong><small>生成互动 HTML 并在线预览</small><b>Coze</b></button>
-            <button class="workflow-card" data-workflow="image"><span><i data-lucide="scan-eye"></i></span><strong>看图分析</strong><small>理解图片、图表和教学素材</small><b>Gemini</b></button>
-          </div>
-
           <div class="section-heading">
-            <div><p class="eyebrow">SMART AGENTS</p><h2>常用智能体</h2></div>
+            <div><p class="eyebrow">SMART APPLICATIONS</p><h2>常用智能应用</h2></div>
             <button class="text-button" data-view="agents">查看全部 <i data-lucide="arrow-right"></i></button>
           </div>
           <div class="agent-grid featured-grid" id="featuredAgents"></div>
@@ -347,11 +292,11 @@
             </section>
             <section class="announcement">
               <div class="section-heading compact"><div><p class="eyebrow">NOTICE</p><h2>平台动态</h2></div></div>
-              <button class="news-item" data-toast="平台首批智能体已上线">
-                <time>06-12</time><span><strong>首批教育智能体正式上线</strong><small>覆盖教学、科研、校史等场景</small></span>
+              <button class="news-item" data-toast="平台首批智能应用已上线">
+                <time>06-12</time><span><strong>首批教育智能应用正式上线</strong><small>覆盖教学、科研、校史等场景</small></span>
               </button>
               <button class="news-item" data-toast="智能教育应用征集正在进行中">
-                <time>06-05</time><span><strong>智能教育应用征集启动</strong><small>欢迎师生共建晓庄智能体生态</small></span>
+                <time>06-05</time><span><strong>智能教育应用征集启动</strong><small>欢迎师生共建晓庄智能应用生态</small></span>
               </button>
             </section>
           </div>
@@ -453,18 +398,18 @@
 
         <section class="view" id="view-agents">
           <div class="page-heading">
-            <div><p class="eyebrow">AGENT MATRIX SQUARE</p><h1>智能体矩阵广场</h1><p>汇聚校园智慧应用，为教学、学习、科研与管理提供支持。</p></div>
+            <div><p class="eyebrow">SMART APPLICATIONS SQUARE</p><h1>智能应用广场</h1><p>汇聚校园智慧应用，为教学、学习、科研与管理提供支持。</p></div>
             <span class="agent-count" id="agentCount"></span>
           </div>
           <div class="filter-row" id="categoryFilters"></div>
           <div class="agent-grid all-agents" id="allAgents"></div>
-          <div class="empty-state" id="agentEmpty" hidden><i data-lucide="search-x"></i><h3>没有找到相关智能体</h3><p>换一个关键词或分类试试看。</p></div>
+          <div class="empty-state" id="agentEmpty" hidden><i data-lucide="search-x"></i><h3>没有找到相关智能应用</h3><p>换一个关键词或分类试试看。</p></div>
         </section>
 
         <section class="view" id="view-favorites">
           <div class="page-heading"><div><p class="eyebrow">MY COLLECTION</p><h1>我的收藏</h1><p>快速回到你常用的智慧教育工具。</p></div></div>
           <div class="agent-grid all-agents" id="favoriteAgents"></div>
-          <div class="empty-state" id="favoriteEmpty" hidden><i data-lucide="star"></i><h3>还没有收藏</h3><p>在智能体卡片上点亮星标，即可在这里快速访问。</p></div>
+          <div class="empty-state" id="favoriteEmpty" hidden><i data-lucide="star"></i><h3>还没有收藏</h3><p>在智能应用卡片上点亮星标，即可在这里快速访问。</p></div>
         </section>
 
         <section class="view" id="view-artifacts">
@@ -491,7 +436,7 @@
         </section>
 
         <section class="view" id="view-history">
-          <div class="page-heading"><div><p class="eyebrow">ACTIVITY</p><h1>使用记录</h1><p>查看最近打开过的智能体应用。</p></div><button class="secondary-button" id="clearHistory"><i data-lucide="trash-2"></i>清空记录</button></div>
+          <div class="page-heading"><div><p class="eyebrow">ACTIVITY</p><h1>使用记录</h1><p>查看最近打开过的智能应用。</p></div><button class="secondary-button" id="clearHistory"><i data-lucide="trash-2"></i>清空记录</button></div>
           <div class="history-table" id="historyTable"></div>
         </section>
 
@@ -500,20 +445,20 @@
             <div>
               <p class="eyebrow">ADMIN CONSOLE</p>
               <h1>管理员后台</h1>
-              <p>审核校园认证注册，维护智能体矩阵广场图标链接、接入方式、发布状态和品牌标识。</p>
+              <p>审核校园认证注册，维护智能应用广场图标链接、接入方式、发布状态和品牌标识。</p>
             </div>
             <div class="management-actions">
               <button class="secondary-button" id="importAgents" data-agent-admin-only><i data-lucide="upload"></i>导入</button>
               <button class="secondary-button" id="importCozeLinks" data-agent-admin-only><i data-lucide="link"></i>批量图标链接</button>
               <button class="secondary-button" id="exportCozeTemplate" data-agent-admin-only><i data-lucide="file-spreadsheet"></i>链接模板</button>
-              <button class="secondary-button" id="exportAgentQuality" data-super-only title="导出智能体目录质量整改台账"><i data-lucide="clipboard-check"></i>质量台账</button>
-              <button class="secondary-button" id="exportVisibleAgents" data-agent-admin-only title="只导出当前筛选和排序后的可见智能体"><i data-lucide="list-filter"></i>导出当前</button>
+              <button class="secondary-button" id="exportAgentQuality" data-super-only title="导出智能应用目录质量整改台账"><i data-lucide="clipboard-check"></i>质量台账</button>
+              <button class="secondary-button" id="exportVisibleAgents" data-agent-admin-only title="只导出当前筛选和排序后的可见智能应用"><i data-lucide="list-filter"></i>导出当前</button>
               <button class="secondary-button" id="exportAgents" data-agent-admin-only title="优先导出已勾选，其次导出当前筛选结果"><i data-lucide="download"></i>导出</button>
               <button class="secondary-button" id="backupPlatform" data-super-only><i data-lucide="database-backup"></i>备份</button>
               <button class="secondary-button" id="restorePlatform" data-super-only><i data-lucide="database-zap"></i>恢复</button>
               <button class="secondary-button" id="runMaintenance" data-super-only><i data-lucide="wrench"></i>运行维护</button>
               <button class="secondary-button" id="resetCatalog" data-super-only><i data-lucide="rotate-ccw"></i>默认目录</button>
-              <button class="primary-button" id="createAgent" data-agent-admin-only><i data-lucide="plus"></i>新建智能体</button>
+              <button class="primary-button" id="createAgent" data-agent-admin-only><i data-lucide="plus"></i>新建智能应用</button>
               <input id="importFile" type="file" accept="application/json" hidden>
               <input id="cozeLinksFile" type="file" accept=".json,.csv,application/json,text/csv" hidden>
               <input id="restoreFile" type="file" accept="application/json" hidden>
@@ -544,7 +489,7 @@
               <option value="failed">测试失败</option>
               <option value="blocked">发布受阻</option>
             </select>
-            <select id="managementSort" aria-label="智能体排序">
+            <select id="managementSort" aria-label="智能应用排序">
               <option value="id-asc">默认顺序</option>
               <option value="name-asc">名称 A-Z</option>
               <option value="category-asc">分类优先</option>
@@ -670,7 +615,7 @@
               <div class="model-run-toolbar">
                 <div class="global-search model-run-search">
                   <i data-lucide="search"></i>
-                  <input id="modelRunSearch" type="search" placeholder="搜索工作流、智能体、模型或用户" aria-label="搜索模型调用">
+                  <input id="modelRunSearch" type="search" placeholder="搜索工作流、智能应用、模型或用户" aria-label="搜索模型调用">
                 </div>
                 <select id="modelRunStatusFilter" aria-label="按调用状态筛选">
                   <option value="all">全部状态</option>
@@ -798,8 +743,8 @@
         <section class="view" id="view-guide">
           <div class="page-heading"><div><p class="eyebrow">QUICK START</p><h1>使用指南</h1><p>三步开始使用百年晓庄智慧教育平台。</p></div></div>
           <div class="guide-steps">
-            <article><span>01</span><i data-lucide="search"></i><h2>发现应用</h2><p>通过搜索或分类筛选，找到适合当前任务的智能体。</p></article>
-            <article><span>02</span><i data-lucide="mouse-pointer-click"></i><h2>打开智能体</h2><p>点击“立即使用”，在平台工作区内开始对话或前往独立应用。</p></article>
+            <article><span>01</span><i data-lucide="search"></i><h2>发现应用</h2><p>通过搜索或分类筛选，找到适合当前任务的智能应用。</p></article>
+            <article><span>02</span><i data-lucide="mouse-pointer-click"></i><h2>打开智能应用</h2><p>点击“立即使用”，在平台工作区内开始对话或前往独立应用。</p></article>
             <article><span>03</span><i data-lucide="bookmark-check"></i><h2>沉淀经验</h2><p>收藏常用应用，并通过使用记录快速回顾工作轨迹。</p></article>
           </div>
         </section>
@@ -807,7 +752,7 @@
         <section class="view" id="view-feedback">
           <div class="page-heading"><div><p class="eyebrow">FEEDBACK</p><h1>意见反馈</h1><p>你的建议将帮助平台持续成长。</p></div></div>
           <form class="settings-form feedback-form" id="feedbackForm">
-            <label>反馈类型<select name="type"><option>功能建议</option><option>使用问题</option><option>智能体接入</option><option>其他</option></select></label>
+            <label>反馈类型<select name="type"><option>功能建议</option><option>使用问题</option><option>智能应用接入</option><option>其他</option></select></label>
             <label>反馈内容<textarea name="content" required placeholder="请描述你遇到的问题或建议"></textarea></label>
             <label>联系邮箱<input name="email" type="email" value="teacher@njxzc.edu.cn"></label>
             <button class="primary-button" type="submit"><i data-lucide="send"></i>提交反馈</button>
@@ -865,7 +810,7 @@
     <header>
       <div class="workspace-agent">
         <span class="agent-icon" id="workspaceIcon"></span>
-        <div><small>智能体工作区</small><h2 id="workspaceTitle"></h2></div>
+        <div><small>智能应用工作区</small><h2 id="workspaceTitle"></h2></div>
       </div>
       <div class="workspace-actions">
         <button class="icon-button" id="externalAgent" title="在新窗口打开" aria-label="在新窗口打开"><i data-lucide="external-link"></i></button>
@@ -886,8 +831,8 @@
   <section class="agent-editor" id="agentEditor" role="dialog" aria-modal="true" aria-labelledby="editorTitle" hidden>
     <header>
       <div>
-        <p class="eyebrow">AGENT BUILDER</p>
-        <h2 id="editorTitle">新建智能体</h2>
+        <p class="eyebrow">APPLICATION BUILDER</p>
+        <h2 id="editorTitle">新建智能应用</h2>
       </div>
       <button class="icon-button" id="closeEditor" type="button" aria-label="关闭编辑器"><i data-lucide="x"></i></button>
     </header>
@@ -910,7 +855,7 @@
                 </select>
               </label>
             </div>
-            <label>应用简介<textarea name="description" required maxlength="120" placeholder="说明这个智能体能为师生解决什么问题"></textarea></label>
+            <label>应用简介<textarea name="description" required maxlength="120" placeholder="说明这个智能应用能为师生解决什么问题"></textarea></label>
           </section>
 
           <section class="editor-section">
@@ -922,7 +867,7 @@
               <label><input type="radio" name="mode" value="api"><span><i data-lucide="braces"></i>API 接口</span></label>
             </div>
             <div class="connection-fields">
-              <label>图标超链接 / Coze 发布页<input name="cozeUrl" type="url" placeholder="https://www.coze.cn/store/agent/..."><small>填写后，智能体矩阵广场中的图标会直接跳转到该发布页。</small></label>
+            <label>图标超链接 / Coze 发布页<input name="cozeUrl" type="url" placeholder="https://www.coze.cn/store/agent/..."><small>填写后，智能应用广场中的图标会直接跳转到该发布页。</small></label>
               <label data-mode-field="external embed">应用地址<input name="url" type="url" placeholder="https://agent.example.edu.cn"></label>
               <label data-mode-field="api">模型网关接口<input name="apiUrl" type="url" placeholder="https://ai.njxzc.edu.cn/api/chat/stream"></label>
               <label data-mode-field="api">服务端连接别名<input name="providerAlias" placeholder="例如：deepseek-teaching"><small>密钥由服务端管理员配置，前端不保存。</small></label>
@@ -942,7 +887,7 @@
 
           <section class="editor-section">
             <h3>对话引导</h3>
-            <label>系统提示词<textarea name="systemPrompt" maxlength="2000" placeholder="定义这个智能体的身份、能力边界、输出格式和校园场景要求"></textarea></label>
+            <label>系统提示词<textarea name="systemPrompt" maxlength="2000" placeholder="定义这个智能应用的身份、能力边界、输出格式和校园场景要求"></textarea></label>
             <label>推荐问题<textarea name="prompts" placeholder="每行一个推荐问题，最多 5 个"></textarea></label>
           </section>
         </div>

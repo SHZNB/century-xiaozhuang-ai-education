@@ -91,7 +91,7 @@ assert(textFiles.server.includes("invalidateAgentTestIfChanged") && textFiles.se
 assert(textFiles.server.includes("validateAgentPublishGate") && textFiles.server.includes("Published external, embedded and API agents require a passing connection test"), "智能体接入", "外部/API 智能体发布前必须通过连接测试", "agent publish test gate");
 assert(textFiles.app.includes("agentPublishGateLabel") && textFiles.app.includes("发布前需测试"), "智能体接入", "管理端显示智能体发布前测试门禁提示", "agent publish gate UI");
 assert(textFiles.server.includes("agentVersionDiffMatch") && textFiles.server.includes("buildAgentVersionDiff") && textFiles.app.includes("最近变更"), "智能体编辑", "管理员可查看智能体版本差异摘要用于审核和恢复", "agent version diff");
-assert(textFiles.app.includes("bulkTestAgents") && textFiles.index.includes("bulkAgentTestButton") && textFiles.app.includes("一次最多测试 20 个智能体"), "智能体接入", "管理员可批量测试选中智能体并同步测试状态", "bulk agent tests");
+assert(textFiles.app.includes("bulkTestAgents") && textFiles.index.includes("bulkAgentTestButton") && textFiles.app.includes("一次最多测试 20 个智能应用"), "智能应用接入", "管理员可批量测试选中智能应用并同步测试状态", "bulk agent tests");
 assert(textFiles.index.includes("managementTestStatus") && textFiles.app.includes("agentTestFilterStatus"), "智能体接入", "管理端可按测试状态筛选智能体", "agent test status filter");
 assert(textFiles.index.includes("managementQuality") && textFiles.app.includes("managementQuality") && textFiles.app.includes("matchesQuality"), "智能体编辑", "管理端可按目录质量筛选智能体", "agent quality filter");
 assert(textFiles.index.includes("managementSort") && textFiles.app.includes("compareManagementAgents"), "智能体编辑", "管理端可按名称、分类、状态、路由和测试状态排序智能体", "agent management sort");

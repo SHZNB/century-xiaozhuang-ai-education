@@ -9,6 +9,10 @@ const STORAGE = {
   remember: "xz-remember"
 };
 
+if (typeof document !== "undefined" && /MicroMessenger/i.test(navigator.userAgent || "")) {
+  document.documentElement.classList.add("wechat-webview");
+}
+
 const categoryCatalog = [
   {
     name: "校史文化", color: "#8b2332", bg: "#f4e8ea", icon: "landmark",
@@ -230,10 +234,10 @@ const state = {
   branding: {
     platformName: "百年晓庄智慧教育平台",
     schoolName: "南京晓庄学院",
-    logoUrl: "assets/njxzc-seal.png",
-    heroImageUrl: "assets/xiaozhuang-century.png",
-    primaryColor: "#971728",
-    goldColor: "#c99a3f",
+    logoUrl: "assets/gold-seal-clean.png",
+    heroImageUrl: "assets/xiaozhuang-centenary-2027.png",
+    primaryColor: "#b5091c",
+    goldColor: "#d7a74d",
     assetStatus: "placeholder",
     authorizationNote: ""
   },
@@ -346,12 +350,14 @@ function applyBranding() {
   if (theme) theme.setAttribute("content", branding.primaryColor || "#971728");
   const icon = document.querySelector('link[rel="icon"]');
   if (icon && branding.logoUrl) icon.setAttribute("href", branding.logoUrl);
+  const official = !branding.logoUrl || branding.logoUrl === "assets/gold-seal-clean.png";
+  $(".sidebar-brand").classList.toggle("university", official && (!branding.schoolName || branding.schoolName === "南京晓庄学院"));
   $$("[data-brand-logo]").forEach(image => {
-    image.src = branding.logoUrl || "assets/njxzc-seal.png";
+    image.src = official && image.closest(".sidebar-brand") ? "assets/gold-seal-cutout.png" : branding.logoUrl || "assets/gold-seal-clean.png";
     image.alt = branding.schoolName || "";
   });
   $$("[data-brand-hero]").forEach(image => {
-    image.src = branding.heroImageUrl || "assets/xiaozhuang-century.png";
+    image.src = branding.heroImageUrl || "assets/xiaozhuang-centenary-2027.png";
   });
   $$(".brand strong").forEach(element => {
     element.textContent = branding.schoolName || element.textContent;
@@ -947,7 +953,7 @@ function renderMetrics() {
   $("#metricsList").innerHTML = `
     <div class="metric-window-note">统计周期：近 ${Number(metrics.windowDays || 7).toLocaleString("zh-CN")} 天</div>
     <div class="metrics-grid">
-      <span><strong>${totals.agentRuns}</strong><small>智能体运行</small></span>
+      <span><strong>${totals.agentRuns}</strong><small>智能应用运行</small></span>
       <span><strong>${totals.workflowRuns}</strong><small>工作流运行</small></span>
       <span><strong>${Number(totals.modelRuns || 0).toLocaleString("zh-CN")}</strong><small>模型调用</small></span>
       <span><strong>${Number(totals.modelFailures || 0).toLocaleString("zh-CN")}</strong><small>调用失败</small></span>
@@ -960,7 +966,7 @@ function renderMetrics() {
       <div class="metric-row"><span>权益状态</span><small>活跃 ${Number(quota.activeGrants || 0).toLocaleString("zh-CN")} · 过期 ${Number(quota.expiredGrants || 0).toLocaleString("zh-CN")} · 7天内到期 ${Number(quota.expiringSoon || 0).toLocaleString("zh-CN")}</small></div>
       <div class="metric-row"><span>额度池</span><small>总发放 ${Number(quota.totalTokens || 0).toLocaleString("zh-CN")} · 剩余 ${Number(quota.remainingTokens || 0).toLocaleString("zh-CN")} · 预留 ${Number(quota.reservedTokens || 0).toLocaleString("zh-CN")}</small></div>
     </div>
-    <div class="metrics-block"><strong>热门智能体</strong>${metricItems(metrics.topAgents)}</div>
+    <div class="metrics-block"><strong>热门智能应用</strong>${metricItems(metrics.topAgents)}</div>
     <div class="metrics-block"><strong>热门工作流</strong>${metricItems(metrics.topWorkflows)}</div>
     <div class="metrics-block"><strong>最近运行</strong>${(metrics.recentRuns || []).map(run => `
       <div class="metric-row"><span>${escapeHtml(run.type)} · ${escapeHtml(run.name)}</span><small>${escapeHtml(run.route || "route")} · ${Number(run.charged || 0).toLocaleString("zh-CN")} tokens</small></div>
@@ -1316,7 +1322,7 @@ function exportCozeTemplate() {
   anchor.download = `xiaozhuang-coze-links-template-${new Date().toISOString().slice(0, 10)}.csv`;
   anchor.click();
   URL.revokeObjectURL(url);
-  showToast(`已导出 ${agents.length} 个智能体的 Coze 链接模板`);
+  showToast(`已导出 ${agents.length} 个智能应用的 Coze 链接模板`);
 }
 
 function exportFeedback() {
@@ -1760,18 +1766,18 @@ async function bulkTestConfiguredProviders() {
 
 function auditActionLabel(action) {
   return {
-    "agent.create": "新建智能体",
-    "agent.update": "更新智能体",
-    "agent.delete": "删除智能体",
-    "agent.duplicate": "复制智能体",
-    "agent.import": "导入智能体",
+    "agent.create": "新建智能应用",
+    "agent.update": "更新智能应用",
+    "agent.delete": "删除智能应用",
+    "agent.duplicate": "复制智能应用",
+    "agent.import": "导入智能应用",
     "agent.coze-links": "批量更新 Coze 链接",
-    "agent.run": "运行智能体",
-    "agent.test": "测试智能体",
-    "agent.bulk-status": "批量更新智能体状态",
-    "agent.bulk-route": "批量更新智能体模型",
+    "agent.run": "运行智能应用",
+    "agent.test": "测试智能应用",
+    "agent.bulk-status": "批量更新智能应用状态",
+    "agent.bulk-route": "批量更新智能应用模型",
     "agent.connection.test": "\u68c0\u6d4b\u667a\u80fd\u4f53\u63a5\u5165",
-    "agent.restore": "恢复智能体版本",
+    "agent.restore": "恢复智能应用版本",
     "workflow.create": "新建工作流",
     "workflow.update": "更新工作流",
     "workflow.delete": "删除工作流",
@@ -2156,7 +2162,7 @@ function renderHistory() {
       <span>${escapeHtml(item.time)}</span>
       <button class="launch-button" data-launch="${item.agent.id}">再次使用 <i data-lucide="arrow-right"></i></button>
     </div>
-  `).join("") : `<div class="empty-state"><i data-lucide="history"></i><h3>暂无使用记录</h3><p>打开一个智能体后，记录会出现在这里。</p></div>`;
+  `).join("") : `<div class="empty-state"><i data-lucide="history"></i><h3>暂无使用记录</h3><p>打开一个智能应用后，记录会出现在这里。</p></div>`;
 
   const recent = history.slice(0, 3);
   const fallback = agents[0];
@@ -2445,7 +2451,7 @@ function renderAgentGovernance(visible) {
   $("#agentGovernance").innerHTML = `
     <section>
       <strong>当前范围</strong>
-      <span>${visible.length}/${agents.length} 个智能体</span>
+      <span>${visible.length}/${agents.length} 个智能应用</span>
     </section>
     <section>
       <strong>发布状态</strong>
@@ -3047,7 +3053,7 @@ async function showAgentVersions(id) {
     saveAgents();
     renderAll();
     await syncAdminData();
-    showToast(`已恢复智能体 v${version}`);
+    showToast(`已恢复智能应用 v${version}`);
   } catch (error) {
     showToast(error.message);
   }
@@ -3067,7 +3073,7 @@ function setView(view) {
   $$(".nav-item").forEach(button => button.classList.toggle("active", button.dataset.view === view));
   $("#accountMenu").hidden = true;
   document.body.classList.remove("mobile-nav-open");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 function toggleFavorite(id) {
@@ -3169,9 +3175,9 @@ async function bulkTestWorkflows() {
 
 async function bulkUpdateAgentStatus(status) {
   const ids = [...state.selectedAgentIds];
-  if (!ids.length) return showToast("请先选择要批量处理的智能体");
+  if (!ids.length) return showToast("请先选择要批量处理的智能应用");
   const label = statusLabel(status);
-  if (!window.confirm(`确定将 ${ids.length} 个智能体批量设为“${label}”吗？`)) return;
+  if (!window.confirm(`确定将 ${ids.length} 个智能应用批量设为“${label}”吗？`)) return;
   if (state.serverMode) {
     try {
       const result = await api("/api/admin/agents/bulk", {
@@ -3184,7 +3190,7 @@ async function bulkUpdateAgentStatus(status) {
       renderAll();
       await syncAdminData();
       const skipped = result.skipped?.length ? `，${result.skipped.length} 个因发布检查未通过被跳过` : "";
-      showToast(`已批量更新 ${result.updated} 个智能体${skipped}`);
+      showToast(`已批量更新 ${result.updated} 个智能应用${skipped}`);
     } catch (error) {
       showToast(error.message);
     }
@@ -3199,11 +3205,11 @@ async function bulkUpdateAgentStatus(status) {
 
 async function bulkUpdateAgentRoute() {
   const ids = [...state.selectedAgentIds];
-  if (!ids.length) return showToast("请先选择要批量设置模型的智能体");
+  if (!ids.length) return showToast("请先选择要批量设置模型的智能应用");
   const routeHint = $("#bulkRouteHint")?.value || "qwen";
   const route = MODEL_ROUTES.find(item => item.id === routeHint);
   if (!route) return showToast("请选择有效模型路由");
-  if (!window.confirm(`确定将 ${ids.length} 个智能体批量设为“${route.name}”吗？`)) return;
+  if (!window.confirm(`确定将 ${ids.length} 个智能应用批量设为“${route.name}”吗？`)) return;
   if (state.serverMode) {
     try {
       const result = await api("/api/admin/agents/bulk", {
@@ -3216,7 +3222,7 @@ async function bulkUpdateAgentRoute() {
       renderAll();
       await syncAdminData();
       const skipped = result.skipped?.length ? `，${result.skipped.length} 个未更新` : "";
-      showToast(`已批量设置 ${result.updated} 个智能体模型${skipped}`);
+      showToast(`已批量设置 ${result.updated} 个智能应用模型${skipped}`);
     } catch (error) {
       showToast(error.message);
     }
@@ -3231,10 +3237,10 @@ async function bulkUpdateAgentRoute() {
 
 async function bulkTestAgents() {
   const ids = [...state.selectedAgentIds];
-  if (!ids.length) return showToast("请先选择要测试的智能体");
-  if (ids.length > 20) return showToast("一次最多测试 20 个智能体");
-  if (!state.serverMode) return showToast("连接服务端后才能测试智能体");
-  const message = window.prompt("平台对话型智能体测试问题", "请用两句话说明你能帮助教师完成什么任务。");
+  if (!ids.length) return showToast("请先选择要测试的智能应用");
+  if (ids.length > 20) return showToast("一次最多测试 20 个智能应用");
+  if (!state.serverMode) return showToast("连接服务端后才能测试智能应用");
+  const message = window.prompt("平台对话型智能应用测试问题", "请用两句话说明你能帮助教师完成什么任务。");
   if (message === null) return;
   let passed = 0;
   let failed = 0;
@@ -3258,7 +3264,7 @@ async function bulkTestAgents() {
   saveAgents();
   await syncAdminData();
   renderManagement();
-  showToast(`智能体批量测试完成：${passed} 通过，${failed} 失败`);
+  showToast(`智能应用批量测试完成：${passed} 通过，${failed} 失败`);
 }
 
 function addHistory(id) {
@@ -3380,14 +3386,14 @@ function openEditor(id = null) {
   form.reset();
   state.editingAgentId = id;
   const agent = id ? agents.find(item => item.id === id) : null;
-  $("#editorTitle").textContent = agent ? "编辑智能体" : "新建智能体";
+  $("#editorTitle").textContent = agent ? "编辑智能应用" : "新建智能应用";
   $("#deleteAgent").hidden = !agent;
 
   const defaults = agent || {
     id: "", name: "", category: "教学支持", owner: "平台管理员", status: "draft",
     mode: "local", description: "", url: "", cozeUrl: "", apiUrl: "", providerAlias: "",
     routeHint: "deepseek",
-    systemPrompt: "你是南京晓庄学院百年晓庄智慧教育平台的教学智能体。请围绕真实教育场景给出准确、可执行、可复用的建议。",
+    systemPrompt: "你是南京晓庄学院百年晓庄智慧教育平台的教学智能应用。请围绕真实教育场景给出准确、可执行、可复用的建议。",
     logoText: "智", icon: "sparkles", color: "#8b2332", logoImage: "",
     prompts: ["请介绍你可以提供哪些帮助"]
   };
@@ -3455,7 +3461,7 @@ async function saveAgentFromForm() {
   saveAgents();
   renderAll();
   closeEditor();
-  showToast(existing ? "智能体配置已更新" : "智能体已创建");
+  showToast(existing ? "智能应用配置已更新" : "智能应用已创建");
 }
 
 async function deleteCurrentAgent() {
@@ -3474,7 +3480,7 @@ async function deleteCurrentAgent() {
   saveAgents();
   renderAll();
   closeEditor();
-  showToast("智能体已删除");
+  showToast("智能应用已删除");
 }
 
 async function toggleAgentStatus(id) {
@@ -3499,7 +3505,7 @@ async function toggleAgentStatus(id) {
 
 async function editAgentIconLink(id) {
   if (!canManageAgentCatalog()) {
-    showToast("当前账号没有维护智能体图标链接的权限");
+    showToast("当前账号没有维护智能应用图标链接的权限");
     return;
   }
   const existing = agents.find(agent => agent.id === id);
@@ -3534,10 +3540,10 @@ async function editAgentIconLink(id) {
 async function duplicateAgent(id) {
   const existing = agents.find(agent => agent.id === id);
   if (!existing) return;
-  const name = window.prompt("新智能体名称", `${existing.name}副本`);
+  const name = window.prompt("新智能应用名称", `${existing.name}副本`);
   if (!name) return;
   const defaultId = `${existing.id}-copy`.replace(/[^a-zA-Z0-9_-]/g, "-");
-  const newId = window.prompt("新智能体 ID，仅支持英文、数字、中划线和下划线", defaultId);
+  const newId = window.prompt("新智能应用 ID，仅支持英文、数字、中划线和下划线", defaultId);
   if (!newId) return;
   try {
     if (state.serverMode) {
@@ -3547,7 +3553,7 @@ async function duplicateAgent(id) {
       });
       agents = [result.agent, ...agents.filter(agent => agent.id !== result.agent.id)];
     } else {
-      if (agents.some(agent => agent.id === newId.trim())) throw new Error("智能体 ID 已存在");
+      if (agents.some(agent => agent.id === newId.trim())) throw new Error("智能应用 ID 已存在");
       agents.unshift({
         ...existing,
         id: newId.trim(),
@@ -3560,7 +3566,7 @@ async function duplicateAgent(id) {
     }
     saveAgents();
     renderAll();
-    showToast("智能体副本已创建，可继续编辑后发布");
+    showToast("智能应用副本已创建，可继续编辑后发布");
   } catch (error) {
     showToast(`复制失败：${error.message}`);
   }
@@ -3613,17 +3619,17 @@ function exportAgents() {
   const visible = filteredManagementAgents();
   const selectedAgents = agents.filter(agent => selectedIds.has(agent.id));
   const exportScope = selectedAgents.length
-    ? { label: "selected", title: "已勾选智能体", list: selectedAgents }
+    ? { label: "selected", title: "已勾选智能应用", list: selectedAgents }
     : visible.length !== agents.length
-      ? { label: "filtered", title: "当前筛选智能体", list: visible }
-      : { label: "all", title: "全部智能体", list: agents };
+      ? { label: "filtered", title: "当前筛选智能应用", list: visible }
+      : { label: "all", title: "全部智能应用", list: agents };
   exportAgentSet(exportScope.list, exportScope.label, exportScope.title);
 }
 
 function exportVisibleAgents() {
   const visible = filteredManagementAgents();
-  if (!visible.length) return showToast("当前筛选范围没有可导出的智能体");
-  exportAgentSet(visible, "visible", "当前可见智能体");
+  if (!visible.length) return showToast("当前筛选范围没有可导出的智能应用");
+  exportAgentSet(visible, "visible", "当前可见智能应用");
 }
 
 function exportAgentSet(list, label, title) {
@@ -3653,7 +3659,7 @@ function exportAgentSet(list, label, title) {
   anchor.download = `xiaozhuang-agents-${label}-${new Date().toISOString().slice(0, 10)}.json`;
   anchor.click();
   URL.revokeObjectURL(url);
-  showToast(`已导出 ${list.length} 个智能体`);
+  showToast(`已导出 ${list.length} 个智能应用`);
 }
 
 async function importAgents(file) {
@@ -3663,10 +3669,10 @@ async function importAgents(file) {
     if (!Array.isArray(imported) || !imported.length) throw new Error("文件中没有有效的 agents 数组");
     if (!imported.every(agent => agent.id && agent.name && agent.category)) throw new Error("应用数据缺少 id、name 或 category");
     const safeAgents = imported.map(({ apiToken, secret, key, qualityStatus, qualityIssueCount, qualityIssues, qualityLabel, ...agent }) => agent);
-    const strategy = window.confirm(`准备导入 ${safeAgents.length} 个智能体。\n\n选择“确定”合并到当前目录；选择“取消”将替换全部目录。`)
+    const strategy = window.confirm(`准备导入 ${safeAgents.length} 个智能应用。\n\n选择“确定”合并到当前目录；选择“取消”将替换全部目录。`)
       ? "merge"
       : "replace";
-    if (strategy === "replace" && !window.confirm("替换会覆盖当前智能体目录。确定继续吗？")) return;
+    if (strategy === "replace" && !window.confirm("替换会覆盖当前智能应用目录。确定继续吗？")) return;
     if (state.serverMode) {
       const result = await api("/api/admin/agents/import", {
         method: "POST",
@@ -3683,7 +3689,7 @@ async function importAgents(file) {
     }
     saveAgents();
     renderAll();
-    showToast(`${strategy === "merge" ? "已合并导入" : "已替换导入"}，当前 ${agents.length} 个智能体`);
+    showToast(`${strategy === "merge" ? "已合并导入" : "已替换导入"}，当前 ${agents.length} 个智能应用`);
   } catch (error) {
     showToast(`导入失败：${error.message}`);
   }
@@ -3718,7 +3724,7 @@ async function importCozeLinks(file) {
       cozeUrl: String(item.cozeUrl || item.url || "").trim()
     })).filter(item => item.id && /^https:\/\/(?:www\.)?coze\.(?:cn|com)\//i.test(item.cozeUrl));
     if (!normalized.length) throw new Error("没有通过校验的 Coze 官方链接");
-    if (!window.confirm(`准备更新 ${normalized.length} 个智能体的 Coze 发布页，确定继续吗？`)) return;
+    if (!window.confirm(`准备更新 ${normalized.length} 个智能应用的 Coze 发布页，确定继续吗？`)) return;
     if (state.serverMode) {
       const result = await api("/api/admin/agents/coze-links", {
         method: "PATCH",
@@ -3766,7 +3772,7 @@ async function backupPlatform() {
 
 async function restorePlatform(file) {
   if (!state.serverMode) return showToast("请连接服务端后再恢复平台备份");
-  if (!window.confirm("恢复会覆盖当前智能体、工作流和运营数据。确定继续吗？")) return;
+  if (!window.confirm("恢复会覆盖当前智能应用、工作流和运营数据。确定继续吗？")) return;
   try {
     const backup = JSON.parse(await file.text());
     const result = await api("/api/admin/restore", {
@@ -3774,7 +3780,7 @@ async function restorePlatform(file) {
       body: JSON.stringify({ backup })
     });
     await syncServerState();
-    showToast(`已恢复 ${result.restored.agents} 个智能体、${result.restored.workflows} 个工作流`);
+    showToast(`已恢复 ${result.restored.agents} 个智能应用、${result.restored.workflows} 个工作流`);
   } catch (error) {
     showToast(`恢复失败：${error.message}`);
   }
@@ -3794,7 +3800,7 @@ async function runMaintenance() {
 
 async function resetCatalog() {
   if (!state.serverMode) return showToast("请连接服务端后再恢复默认目录");
-  const scopeInput = window.prompt("恢复范围：输入 all 恢复智能体和工作流，输入 agents 只恢复智能体，输入 workflows 只恢复工作流", "all");
+  const scopeInput = window.prompt("恢复范围：输入 all 恢复智能应用和工作流，输入 agents 只恢复智能应用，输入 workflows 只恢复工作流", "all");
   if (!scopeInput) return;
   const scope = scopeInput.trim().toLowerCase();
   if (!["all", "agents", "workflows"].includes(scope)) return showToast("恢复范围只能是 all、agents 或 workflows");
@@ -3810,7 +3816,7 @@ async function resetCatalog() {
     saveAgents();
     renderAll();
     await syncAdminData();
-    showToast(`已恢复默认目录：${result.reset.agents} 个智能体、${result.reset.workflows} 个工作流`);
+    showToast(`已恢复默认目录：${result.reset.agents} 个智能应用、${result.reset.workflows} 个工作流`);
   } catch (error) {
     showToast(`恢复默认目录失败：${error.message}`);
   }
@@ -3896,55 +3902,146 @@ async function logout() {
   refreshIcons();
 }
 
-function initHeroCarousel() {
-  const root = $("[data-hero-carousel]");
-  if (!root) return;
-  const slides = $$(".hero-slide", root);
-  const buttons = $$(".hero-carousel-nav button", root);
-  const kicker = $("#heroKicker");
-  const count = $("#heroCount");
-  const title = $("#heroTitle");
-  const lead = $("#heroLead");
-  if (!slides.length || !buttons.length) return;
+function initAmbientMotion() {
+  const toggle = $("#ambientToggle");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const key = "xiaozhuang.backgroundMotion";
+  let enabled = true;
+  try { enabled = localStorage.getItem(key) !== "off"; } catch {}
 
-  let activeIndex = 0;
-  let timer = null;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  const setSlide = index => {
-    activeIndex = (index + slides.length) % slides.length;
-    slides.forEach((slide, slideIndex) => slide.classList.toggle("active", slideIndex === activeIndex));
-    buttons.forEach((button, buttonIndex) => button.classList.toggle("active", buttonIndex === activeIndex));
-    const activeButton = buttons[activeIndex];
-    if (kicker) kicker.textContent = activeButton.dataset.kicker || kicker.textContent;
-    if (title) title.textContent = activeButton.dataset.title || title.textContent;
-    if (lead) lead.textContent = activeButton.dataset.lead || lead.textContent;
-    if (count) count.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
-  };
-
-  const start = () => {
-    if (reducedMotion || timer) return;
-    timer = window.setInterval(() => setSlide(activeIndex + 1), 5200);
-  };
-  const stop = () => {
-    if (!timer) return;
-    window.clearInterval(timer);
-    timer = null;
-  };
-
-  buttons.forEach((button, index) => {
-    button.addEventListener("click", () => {
-      stop();
-      setSlide(index);
-      start();
+  // Keep the network geometry static and animate only the short signal strokes.
+  function network(parent, type, width, height, lines) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("aria-hidden", "true");
+    svg.classList.add("ambient", type);
+    const paths = lines.map((d, i) => {
+      const path = document.createElementNS(svg.namespaceURI, "path");
+      path.setAttribute("d", d);
+      svg.append(path);
+      if (i % 3 === 1) {
+        const pulse = path.cloneNode();
+        pulse.setAttribute("pathLength", "1000");
+        pulse.classList.add("signal");
+        pulse.style.animationDuration = (8 + i % 5) + "s";
+        pulse.style.animationDelay = -(i * 2.3 % 8) + "s";
+        svg.append(pulse);
+      }
+      return path;
     });
-  });
-  root.addEventListener("mouseenter", stop);
-  root.addEventListener("mouseleave", start);
-  root.addEventListener("focusin", stop);
-  root.addEventListener("focusout", start);
-  setSlide(0);
-  start();
+    const point = (i, t) => paths[i].getPointAtLength(paths[i].getTotalLength() * t);
+    parent.prepend(svg);
+    for (let i = 0; i < 13; i++) {
+      const t = .04 + i * .076;
+      const a = point((i * 5) % lines.length, t);
+      const b = point((i * 5 + 4) % lines.length, t + .045);
+      const link = document.createElementNS(svg.namespaceURI, "path");
+      link.setAttribute("d", "M" + a.x + " " + a.y + "L" + b.x + " " + b.y);
+      const node = document.createElementNS(svg.namespaceURI, "circle");
+      node.setAttribute("cx", a.x);
+      node.setAttribute("cy", a.y);
+      node.setAttribute("r", i % 3 ? 1.7 : 2.8);
+      svg.append(link, node);
+    }
+  }
+  const field = $(".main-area");
+  const strands = fn => Array.from({length: 11}, (_, i) => fn(i));
+  network(field, "horizon", 1000, 100, strands(i =>
+    `M0 ${60+i*4} C220 ${-80+i*14} 260 ${125-i*7} 490 ${35+i*4} S780 ${15+i*12} 1000 ${72-i*6}`));
+  network(field, "margin-flow", 100, 800, strands(i =>
+    `M${8+i*6} 0 C${150-i*14} 190 ${-65+i*8} 265 ${30+i*4} 420 S${5+i*8} 680 ${i*9} 800`));
+  network($("#sidebar"), "silk", 254, 170, strands(i =>
+    `M-10 ${55+i*11} C80 ${215-i*6} 165 ${-35+i*16} 270 ${65+i*5}`));
+
+  function update() {
+    const active = enabled && !reduced.matches;
+    document.body.classList.toggle("motion-on", active && !document.hidden);
+    toggle.hidden = reduced.matches;
+    toggle.setAttribute("aria-pressed", String(active));
+    toggle.title = active ? "暂停背景动效" : "开启背景动效";
+  }
+  toggle.onclick = () => {
+    enabled = !enabled;
+    try { localStorage.setItem(key, enabled ? "on" : "off"); } catch {}
+    update();
+  };
+  reduced.addEventListener("change", update);
+  document.addEventListener("visibilitychange", update);
+  update();
+}
+
+function initHeroCarousel() {
+  const root = $(".album");
+  const prints = $$("picture", root);
+  const dots = $$(".page-dot", root);
+  const [previous, next, auto] = $$("button:not(.page-dot)", root);
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let index = 0, timer, playing = !motion.matches, visible = false;
+
+  function schedule() {
+    clearTimeout(timer);
+    if (playing && visible && !document.hidden && !(matchMedia("(hover: hover)").matches && root.matches(":hover"))) {
+      timer = setTimeout(() => show(index + 1), 7200);
+    }
+  }
+  function show(i) {
+    index = (i + dots.length) % dots.length;
+    prints.forEach((print, n) => {
+      print.setAttribute("aria-hidden", String(n !== index));
+      dots[n].setAttribute("aria-current", String(n === index));
+    });
+    schedule();
+  }
+  function playback(enabled) {
+    playing = enabled;
+    auto.title = playing ? "暂停轮播" : "播放轮播";
+    auto.setAttribute("aria-label", auto.title);
+    auto.innerHTML = playing ? '<i data-lucide="pause"></i>' : '<i data-lucide="play"></i>';
+    refreshIcons();
+    schedule();
+  }
+  function select(i) {
+    if (playing) playback(false);
+    show(i);
+  }
+  previous.onclick = () => select(index - 1);
+  next.onclick = () => select(index + 1);
+  dots.forEach((dot, n) => dot.onclick = () => select(n));
+  auto.onclick = () => playback(!playing);
+  root.onkeydown = event => {
+    if (event.key === "ArrowRight") select(index + 1);
+    if (event.key === "ArrowLeft") select(index - 1);
+  };
+  let start;
+  const surface = $(".prints", root);
+  surface.ontouchstart = e => { start = e.touches[0]; };
+  surface.ontouchend = e => {
+    if (!start) return;
+    const end = e.changedTouches[0];
+    const dx = start.clientX - end.clientX;
+    if (Math.abs(dx) > Math.max(36, Math.abs(start.clientY - end.clientY))) select(index + Math.sign(dx));
+    start = null;
+  };
+  root.onmouseenter = root.onmouseleave = schedule;
+  document.addEventListener("visibilitychange", schedule);
+  motion.addEventListener("change", () => playback(!motion.matches));
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe(root);
+  show(0);
+  playback(playing);
+
+  $("#askTeacher").onsubmit = event => {
+    event.preventDefault();
+    const input = $("#askTeacher input");
+    if (!input.value.trim()) return;
+    setView("ai");
+    $("#aiInput").value = input.value;
+    $("#aiInput").form.requestSubmit();
+    input.value = "";
+  };
 }
 
 const educationProjects = {
@@ -4095,6 +4192,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   renderAlumni();
   refreshIcons();
   initHeroCarousel();
+  initAmbientMotion();
   initProjectCommand();
   initDonationDialog();
   await syncBranding();
@@ -4232,16 +4330,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
     if (editAgentLinkButton) editAgentIconLink(editAgentLinkButton.dataset.editAgentLink);
     if (editButton) {
-      if (!canManageAgentCatalog()) showToast("当前账号没有编辑智能体目录的权限");
+      if (!canManageAgentCatalog()) showToast("当前账号没有编辑智能应用目录的权限");
       else openEditor(editButton.dataset.editAgent);
     }
     if (toggleButton) {
-      if (!canManageAgentCatalog()) showToast("当前账号没有发布或下架智能体的权限");
+      if (!canManageAgentCatalog()) showToast("当前账号没有发布或下架智能应用的权限");
       else toggleAgentStatus(toggleButton.dataset.toggleAgent);
     }
     if (testAgentButton) testAgent(testAgentButton.dataset.testAgent);
     if (duplicateAgentButton) {
-      if (!canManageAgentCatalog()) showToast("当前账号没有复制智能体的权限");
+      if (!canManageAgentCatalog()) showToast("当前账号没有复制智能应用的权限");
       else duplicateAgent(duplicateAgentButton.dataset.duplicateAgent);
     }
     if (agentVersionsButton) showAgentVersions(agentVersionsButton.dataset.agentVersions);
@@ -4485,7 +4583,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   });
 
-  $("#collapseSidebar").addEventListener("click", () => document.body.classList.toggle("sidebar-collapsed"));
+  $("#collapseSidebar").addEventListener("click", event => {
+    const collapsed = document.body.classList.toggle("sidebar-collapsed");
+    event.currentTarget.title = collapsed ? "展开侧栏" : "收起侧栏";
+    event.currentTarget.setAttribute("aria-label", event.currentTarget.title);
+  });
   $("#mobileMenu").addEventListener("click", () => document.body.classList.toggle("mobile-nav-open"));
   $("#userMenu").addEventListener("click", () => {
     $("#accountMenu").hidden = !$("#accountMenu").hidden;
